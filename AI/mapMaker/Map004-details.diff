@@ -1,0 +1,45 @@
+--- a/AI/MapMaker/details.md
++++ b/AI/MapMaker/details.md
+@@ -19,7 +19,7 @@ Each map should be appealing to the human eye. This means that each map should g
+ | Map File      | Map Name        | Era          | Map Type         | Purpose Brief   |
+ | ----          | ----            | ----         | ----             | ----            |
+ | `Map001.json` | Valencia Region | Regional Map | Medieval/Fantasy | Starting Island |
+-| `Map004.json` | Western Valencia Cave | Cave/Dungeon | Medieval/Fantasy | U-shaped rock cave with locked gate |
++| `Map004.json` | Western Valencia Cave | Medieval/Fantasy | Cave/Dungeon | U-shaped rock cave with a barred western gate and paired statues in the northeast |
+ 
+ #### Map Details
+ Each section pertains to a specific map's detailed description.
+@@ -48,16 +48,22 @@ Purpose Brief: Starting Island
+ * `Eastern Region` has a tower to the east that is the boarder crossing to the House Region to the east. MapMaker does not need to do anything specific for this tower besides place it on the map and provide a modestly-straight road from the cave enterance to the `Middle Region` to the west over to the tower in the east.
+ 
+ ##### `Map004.json`
+-Name: Western Valencia Cave
+-Display Name: Western Valanceia Cave (source typo in `displayName` — "Wastern")
++Design name: Western Valencia Cave
++Editor map-tree name: Western Cave
++Display name in game: Western Valanceia Cave
+ Tileset: Dungeon (id 4)
+ Size: 20x20
+-Purpose Brief: U-shaped rock cave with a locked gate at the north end
+-Layout & requirements:
+-* Overall shape is a **U** — two vertical arms joined by a southern basin.
+-* **Western arm**: a straight, modest corridor running from the southern entrance hall up to the northern end.
+-* **Northern end (top of the U)**: a **locked gate** blocks the way forward — the cave's intended terminus / puzzle checkpoint. Player cannot exit north through this gate until a later event unlocks it.
+-* **Eastern arm**: a **serpentine** (snaking, not straight) path that climbs from the southern basin toward the northern edge, with the cave wall pressing in between bends. This contrasts with the straight western arm and rewards careful navigation.
+-* **Waterfalls**: 3-5 waterfalls tucked into rock-wall alcoves. Each waterfall should sit beside a small open sun-pool in front of it, with a shaft of sunlight (`Light From Exit`) above and a little flora (moss/sprouts/crystal) around it to make the alcove look "discovered" and rewarding.
+-* All travelable area is connected — a path exists to every open tile unless intentionally cut off for an event (currently none).
+-* Entropy check (Dungeon rule of ≤20% one-surface dominance): satisfied via ground + water (waterfall/pool) + 5 distinct object types (gate, crystal, sprout, moss, light) sprinkled across the surface.
++
++**Layout to preserve.** Coordinates are zero-based from the northwest corner.
++
++* Three stone stair tiles at (5–7, 19) open into the southern basin. A cobblestone path crosses the basin along row 17 and runs straight up column 6 through the western arm. Plain and dark cave rock border the path.
++* The western checkpoint spans columns 4–6. A Gate A lintel on row 0 sits above two rows of jail bars, with entrance and window tiles behind them. The gate blocks the approach from the south. Unlocking it is a future puzzle requirement. The current map has no events or encounter entries.
++* The eastern arm winds from the basin up the western side of the southeast pool, east along row 14, then north along its eastern bank. It turns west again near row 9 before climbing to the northeast landing. Preserve the adjacent Demon Statue and God Statue at columns 14 and 15 on rows 1–2.
++* Four Grass Maze waterfalls feed pools immediately south of the falls. The western falls at (2, 5) and (2, 11) each have a 3×2 pool. The eastern fall at (15, 6) has a 2×2 pool. The southeast fall at (14, 11) has a 3×2 pool with flowering lotus pads at (15, 13).
++* Each alcove has wall moss and a large crystal. The two western alcoves also have small sprouts. Three falls have a single Light From Exit top tile one row above the water. At the southeast fall, the top tile overlaps the waterfall and the bottom tile sits one row above it. Vines, ground moss and gravel extend the vegetation and texture beyond the pools.
++* Keep the layered terrain when editing. The map combines Rock Cave walls and ground, Grass Maze ground and water, cobblestones and stone stairs. Upper tiles include Hole J, ground moss, darkness and grass around the banks. The shadow plane contains 23 marked cells. The region plane is empty.
++
++**Checks for future edits**
++
++* Connectivity is a design goal. Using two-sided MZ passage flags, 175 tiles are reachable from the center stair at (6, 19). Twelve other components contain 57 cells with at least one open direction, including wall-edge cells. Some decorative tiles affect passage.
++* The surface-diversity target is at most 20% per surface. Of the 125 base tiles depicting dry floor or stairs, 44 are cobblestones (35.2%), 35 Grass Maze ground, 23 dark rock, 20 plain rock and 3 stairs. Moss and other overlays add visible variety. The base-floor count exceeds the target.
